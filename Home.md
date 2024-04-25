@@ -3,7 +3,7 @@
 
 ***目前仅可使用mode0，即`#0`或`#`***  
 ***Currently, only mode0, i.e.`#0`or`#`***  
-  
+```
     usage:
         Effect:
             template@<class>[;<class>...]#[<mode>[;<mode>...]]
@@ -49,3 +49,4 @@
 		 100:notag
 		1000:strictstyle
 		2000:strictname
+```
