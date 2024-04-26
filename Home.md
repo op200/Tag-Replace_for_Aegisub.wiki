@@ -58,10 +58,9 @@
             严格匹配说话人，仅对同说话人的行执行替换
         mode(int):
 		   0:default mode
-		   1:rmtag
+		   1:cuttag
 		  10:lossematch
 		 100:findtext
-		 200:findtext
 		1000:strictstyle
 		2000:strictname
 		3000:strictstyle;strictname
