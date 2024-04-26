@@ -21,12 +21,6 @@
         Effect:
             beretag@<class>[;<class>...]
                 模板内容声明
-    文件引用声明行:
-        Effect:
-            retag@require
-                文件引用声明
-        Text:
-            <filename>[;<filename>...]
     预处理命令声明行:
         Effect:
             template#ppcode
