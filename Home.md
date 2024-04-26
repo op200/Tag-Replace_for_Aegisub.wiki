@@ -46,7 +46,6 @@
             default mode
         rmtag:
             与被替换tag处于同一行内的所有tag会被移除
-            启用后忽略"rmtag"
         lossematch:
             宽松的<be replaced tag>匹配模式，{}中的样式不需要顺序一致
         cuttag:
