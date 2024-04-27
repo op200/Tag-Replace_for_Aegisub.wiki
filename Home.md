@@ -40,8 +40,6 @@
             default mode
         rmtag:
             与被替换tag处于同一行内的所有tag会被移除
-        lossematch:
-            宽松的<be replaced tag>匹配模式，{}中的样式不需要顺序一致
         cuttag:
             将每次替换后的内容添加到新行，以被替换的{}位置作为cut point
         findtext:
@@ -53,7 +51,7 @@
         mode(int):
 		   0:default mode
 		   1:cuttag
-		  10:lossematch
+		  10:
 		 100:findtext
 		1000:strictstyle
 		2000:strictname
