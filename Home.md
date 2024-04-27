@@ -51,9 +51,8 @@
         mode(int):
 		   0:default mode
 		   1:cuttag
-		  10:
+		  10:strictstyle
+		  20:strictname
+		  30:strictstyle;strictname
 		 100:findtext
-		1000:strictstyle
-		2000:strictname
-		3000:strictstyle;strictname
 ```
