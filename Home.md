@@ -46,8 +46,6 @@
             严格匹配说话人，仅对同说话人的行执行替换
         findtext:
             将<be replaced>匹配整行文本，而不是tag
-     X  rmtag:
-            与被替换tag处于同一行内的所有tag会被移除
      X  append:
             新的行将被append到末尾，而不是bere行的后面
         mode(int):
@@ -57,4 +55,5 @@
 		  20:strictname
 		  30:strictstyle;strictname
 		 100:findtext
+		1000:append
 ```
