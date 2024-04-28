@@ -1,8 +1,8 @@
 [English document](https://github.com/op200/Tag-Replace_for_Aegisub/wiki/Wiki)  
 [中文使用文档](https://github.com/op200/Tag-Replace_for_Aegisub/wiki/%E4%B8%AD%E6%96%87%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)  
 
-***目前可使用的mode，用`O`标记***  
-***The currently available modes are marked with `O`***  
+***目前不可使用的mode，用`X`标记***  
+***The currently unavailable modes are marked with `X`***  
 ```
     模板替换执行声明行:
         Effect:
@@ -38,21 +38,23 @@
         根据单词判断replace模式对应的整数值，代码执行中使用int判断replace模式
         <Empty string>:
             default mode
-        rmtag:
-            与被替换tag处于同一行内的所有tag会被移除
         cuttag:
             将每次替换后的内容添加到新行，以被替换的{}位置作为cut point
-        findtext:
-            将<be replaced>匹配整行文本，而不是tag
         strictstyle:
             严格匹配样式名，仅对同样式名的行执行替换
         strictname:
             严格匹配说话人，仅对同说话人的行执行替换
+        findtext:
+            将<be replaced>匹配整行文本，而不是tag
+     X  rmtag:
+            与被替换tag处于同一行内的所有tag会被移除
+     X  append:
+            新的行将被append到末尾，而不是bere行的后面
         mode(int):
-	O	   0:default mode
+		   0:default mode
 		   1:cuttag
 		  10:strictstyle
 		  20:strictname
 		  30:strictstyle;strictname
-	O	 100:findtext
+		 100:findtext
 ```
