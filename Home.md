@@ -1,8 +1,8 @@
 [English document](https://github.com/op200/Tag-Replace_for_Aegisub/wiki/Wiki)  
 [中文使用文档](https://github.com/op200/Tag-Replace_for_Aegisub/wiki/%E4%B8%AD%E6%96%87%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)  
 
-***目前仅可使用mode0，即`#0`或`#`***  
-***Currently, only mode0, i.e.`#0`or`#`***  
+***目前可使用的mode，用`O`标记***  
+***The currently available modes are marked with `O`***  
 ```
     模板替换执行声明行:
         Effect:
@@ -49,10 +49,10 @@
         strictname:
             严格匹配说话人，仅对同说话人的行执行替换
         mode(int):
-		   0:default mode
+	O	   0:default mode
 		   1:cuttag
 		  10:strictstyle
 		  20:strictname
 		  30:strictstyle;strictname
-		 100:findtext
+	O	 100:findtext
 ```
