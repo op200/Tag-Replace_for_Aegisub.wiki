@@ -35,7 +35,6 @@
             !<code>![!<code>!...]
 			
     mode(string):
-        根据单词判断replace模式对应的整数值，代码执行中使用int判断replace模式
         <Empty string>:
             default mode
         cuttag:
@@ -46,14 +45,6 @@
             严格匹配说话人，仅对同说话人的行执行替换
         findtext:
             将<be replaced>匹配整行文本，而不是tag
-     X  append:
+        append:
             新的行将被append到末尾，而不是bere行的后面
-        mode(int):
-		   0:default mode
-		   1:cuttag
-		  10:strictstyle
-		  20:strictname
-		  30:strictstyle;strictname
-		 100:findtext
-		1000:append
 ```
