@@ -1,8 +1,5 @@
 [English document](https://github.com/op200/Tag-Replace_for_Aegisub/wiki/Wiki)  
 [中文使用文档](https://github.com/op200/Tag-Replace_for_Aegisub/wiki/%E4%B8%AD%E6%96%87%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)  
-
-***目前不可使用的mode，用`X`标记***  
-***The currently unavailable modes are marked with `X`***  
 ```
     模板替换执行声明行:
         Effect:
