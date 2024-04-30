@@ -10,7 +10,7 @@
             该行为注释行时才会执行
     Text:
         {<be replaced>}{<tag>}<text>
-            The content of the template
+            Template Content Declaration
             模板内容声明
             <be replaced>被替换成<tag>，并在这个{}后追加<text>
             该行非注释行时才会执行
