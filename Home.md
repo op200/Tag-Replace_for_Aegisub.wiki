@@ -17,16 +17,19 @@
     模板内容声明行:
         Effect:
             beretag@<class>[;<class>...]
+                Template Content Declaration
                 模板内容声明
     预处理命令声明行:
         Effect:
             template#ppcode
+                Preprocessing Command Declaration
                 预处理命令声明
         Text:
             !<code>![!<code>!...]
     命令声明行:
         Effect:
             template#code
+                Command declaration
                 命令声明
         Text:
             !<code>![!<code>!...]
@@ -35,13 +38,21 @@
         <Empty string>:
             default mode
         cuttag:
+            Add the content after each replacement to a new line, using the replaced {} position as the cut point
             将每次替换后的内容添加到新行，以被替换的{}位置作为cut point
         strictstyle:
-            严格匹配样式名，仅对同样式名的行执行替换
+            Strictly match style names (Style), only perform replacements on rows with the same style name
+            严格匹配样式名(Style)，仅对同样式名的行执行替换
         strictname:
-            严格匹配说话人，仅对同说话人的行执行替换
+            Strictly match speakers (Name), only perform substitutions on rows of the same speaker
+            严格匹配说话人(Name)，仅对同说话人的行执行替换
         findtext:
+            Match <be replaced> with the text instead of tags
             将<be replaced>匹配整行文本，而不是tag
         append:
+            The new line will be appended to the end, not after the bere line
             新的行将被append到末尾，而不是bere行的后面
+        keyframe:
+            Keyframe replacement will be performed first, with the keyframe file from $keyfile
+            将先执行关键帧替换，对应关键帧文件为$keyfile
 ```
