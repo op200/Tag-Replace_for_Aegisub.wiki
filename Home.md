@@ -55,4 +55,7 @@ mode(string):
     keyframe:
         Keyframe replacement will be performed first, with the keyframe file from $keyfile
         将先执行关键帧替换，对应关键帧文件为$keyfile
+    recache:
+        Insert cache lines ($subcache) into subtitles
+        将缓存行($subcache)插入到字幕
 ```
