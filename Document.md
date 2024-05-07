@@ -1,2 +1,82 @@
-`template@<class>[;<class>...]#[<mode>[;<mode>...]]`  
-  
+# Declaration
+![Type replacement declaration demonstration](https://img2.imgtp.com/2024/04/25/xuXgmgqY.png)    
+![File reference type and preprocessing command type declaration demonstration](https://img2.imgtp.com/2024/04/26/9oraK0qI.png)  
+### Template replacement execution declaration line
+The special effect of this line starts with `template`, followed by n(n>=1) class values after `@`, and m(m>=0) mode values after `#`   
+Values are separated by `;`  
+For example  
+`template@abc;class123;temp456#`  
+`template@class#findtext`  
+`template@class#cuttag;append`
+### Template content declaration line
+The special effect of this line starts with `beretag`, followed by n(n>=1) class values after `@`  
+Values are separated by `;`  
+For example  
+`beretag@class1`  
+`beretag@one;two;three`
+### Preprocessing command declaration line
+The special effect of this line starts with `template#ppcode`  
+Expressions in the text will be executed, and the return value of the expression will not have any effect  
+The execution priority of this type of line is higher than the template replacement declaration line, so it can refer to other Lua scripts and preprocessing as shown in the figure
+### Command declaration line
+The special effect of this line starts with `template#code`  
+Expressions in the text will be executed, and the return value of the expression will not have any effect  
+The execution priority of this type of line is the same as the template replacement declaration line
+
+***
+
+# Interaction Logic
+### Text replacement
+![Text replacement execution after](https://img2.imgtp.com/2024/04/25/PfCXuP5z.png)  
+The template line will only be read and executed by the script when it is in the commented state. When executing, it traverses all beretag lines and performs replacement operations on beretag lines containing any identical class  
+All character values of mode can be seen on the Wiki homepage  
+After the beretag line is executed, it will be commented, and it will be restored after initialization  
+The text of the template starts with `{...}{...}`, it will find the content in beretag that matches the content in the first `{}` (supports [Lua regular expressions](https://wiki.luatos.com/_static/lua53doc/manual.html#6.4.1)), replace the found part with the content in the second `{}`, and finally append the text after the second `{}` after `}`  
+### Keyframe replacement
+![Keyframe replacement execution before](https://img2.imgtp.com/2024/04/30/qxoJFWI8.png)  
+As shown in the figure, the newly added keyframe line will start from the start time of the template content declaration line, one frame per line  
+The template content declaration line must have a `\pos()` tag to indicate the starting position  
+The template content declaration line can have `\fscx` `\fscy` `\frz` tags to indicate the starting value, if not, the default starting value is `\fscx100\fscy100\frz0`  
+If `$forcefps ~= nil`, use the value of `$forcefps` as a reference for the time to insert each frame, otherwise use the fps value in the keyframe file  
+### Subtitle cache
+Users can insert any number of lines into `$subcache` in the expression  
+When encountering a line with recache mode, the cache line will be released, if it is not append mode, it will be inserted after this temp line  
+Do not perform `table.insert($subcache,...)` in the template replacement execution declaration line, otherwise it will lead to uncertain number of insertions
+
+***
+
+# Variables and Expressions
+**Global variables and reserved keywords can be expanded with `$` as the header**  
+All global variables are stored in the `user_var` table variable, which can be called in the expression
+### Expression
+The part enclosed by `!!` in the executed line will be expanded as an expression (essentially a [Lua anonymous function](https://wiki.luatos.com/_static/lua53doc/manual.html#3.3.2))  
+**Do not declare global variables in the expression**, for example `!var=123!` `!_G.var=123!`  
+The content following `return` in the expression will be expanded into the text, for example `!local a=123 return a*3!` is equivalent to expanding `369`
+### Built-in variables
+`sub` A reference to Aegisub's subtitles interface  
+`$kdur={0,0}` The value following the \k tag  
+`$begin=find_event(sub)` The first line of the [Events] type line  
+`$temp_line` The key of the currently read template line  
+`$bere_line` The key of the currently read beretag line  
+These variables are for the convenience of users to use relative data, for example, you can read the text content of the current template using `sub[$temp_line].text`  
+`$keyfile=""` Used to store the path of the keyframe file  
+`$forcefps=nil` The fps value when forcibly inserting keyframes, otherwise use the fps value in the keyframe file  
+`$subcache={}` Used to store subtitle cache lines, which will be released when encountering recache mode  
+`$deepCopy(input_table)` Enter a table and return a deep copy of the table
+### Reserved keywords
+`$` `start` `mid` `end` `kdur`  
+If what follows `$` is not other reserved keywords, it will be expanded to `user_var.`  
+The function of these keywords is similar to the Karaoke Templater inline variables function, but it only takes effect when replacing `\k` tags
+### Custom global variables
+Write key-value pairs into the `user_var` table variable, you can simulate global variables in ASS  
+For example `!user_var.new_var=123!` `!$new_var=345!`
+### Custom local variables
+When you need to use local variables to temporarily store data, use the local keyword for modification, which is essentially [the Lua local keyword](https://wiki.luatos.com/_static/lua53doc/manual.html#3.1)  
+For example `!local line=sub[$bere_line] karaskel.preproc_line(sub, $meta, $styles, line) return line.top!`
+### Custom functions
+Because of [the characteristics of Lua variables](https://wiki.luatos.com/_static/lua53doc/manual.html#3.2), variables can directly serve as a reference to anonymous functions, so global variables can be used directly as functions  
+For example  
+```
+!$fun1 = function() return "ABC" end! -- 函数的声明
+!retur
+```
