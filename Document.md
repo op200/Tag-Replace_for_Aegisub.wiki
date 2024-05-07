@@ -31,7 +31,7 @@ The execution priority of this type of line is the same as the template replacem
 The template line will only be read and executed by the script when it is in the commented state. When executing, it traverses all beretag lines and performs replacement operations on beretag lines containing any identical class  
 All character values of mode can be seen on the Wiki homepage  
 After the beretag line is executed, it will be commented, and it will be restored after initialization  
-The text of the template starts with `{...}{...}`, it will find the content in beretag that matches the content in the first `{}` (supports [Lua regular expressions](https://wiki.luatos.com/_static/lua53doc/manual.html#6.4.1)), replace the found part with the content in the second `{}`, and finally append the text after the second `{}` after `}`  
+The text of the template starts with `{...}{...}`, it will find the content in beretag that matches the content in the first `{}` (supports [Lua regular expressions](https://www.lua.org/manual/5.1/manual.html#5.4.1)), replace the found part with the content in the second `{}`, and finally append the text after the second `{}` after `}`  
 ### Keyframe replacement
 ![Keyframe replacement execution before](https://img2.imgtp.com/2024/04/30/qxoJFWI8.png)  
 As shown in the figure, the newly added keyframe line will start from the start time of the template content declaration line, one frame per line  
@@ -49,7 +49,7 @@ Do not perform `table.insert($subcache,...)` in the template replacement executi
 **Global variables and reserved keywords can be expanded with `$` as the header**  
 All global variables are stored in the `user_var` table variable, which can be called in the expression
 ### Expression
-The part enclosed by `!!` in the executed line will be expanded as an expression (essentially a [Lua anonymous function](https://wiki.luatos.com/_static/lua53doc/manual.html#3.3.2))  
+The part enclosed by `!!` in the executed line will be expanded as an expression (essentially a [Lua anonymous function](https://www.lua.org/manual/5.1/manual.html#2.4.2))  
 **Do not declare global variables in the expression**, for example `!var=123!` `!_G.var=123!`  
 The content following `return` in the expression will be expanded into the text, for example `!local a=123 return a*3!` is equivalent to expanding `369`
 ### Built-in variables
@@ -66,15 +66,15 @@ These variables are for the convenience of users to use relative data, for examp
 ### Reserved keywords
 `$` `start` `mid` `end` `kdur`  
 If what follows `$` is not other reserved keywords, it will be expanded to `user_var.`  
-The function of these keywords is similar to the Karaoke Templater inline variables function, but it only takes effect when replacing `\k` tags
+The function of these keywords is similar to the [Karaoke Templater inline variables](https://aegisub.org/docs/latest/automation/karaoke_templater/inline_variables/#automatic-variants) function, but it only takes effect when replacing `\k` tags
 ### Custom global variables
 Write key-value pairs into the `user_var` table variable, you can simulate global variables in ASS  
 For example `!user_var.new_var=123!` `!$new_var=345!`
 ### Custom local variables
-When you need to use local variables to temporarily store data, use the local keyword for modification, which is essentially [the Lua local keyword](https://wiki.luatos.com/_static/lua53doc/manual.html#3.1)  
+When you need to use local variables to temporarily store data, use the local keyword for modification, which is essentially [the Lua local keyword](https://www.lua.org/manual/5.1/manual.html#2.1)  
 For example `!local line=sub[$bere_line] karaskel.preproc_line(sub, $meta, $styles, line) return line.top!`
 ### Custom functions
-Because of [the characteristics of Lua variables](https://wiki.luatos.com/_static/lua53doc/manual.html#3.2), variables can directly serve as a reference to anonymous functions, so global variables can be used directly as functions  
+Because of [the characteristics of Lua variables](https://www.lua.org/manual/5.1/manual.html#2.3), variables can directly serve as a reference to anonymous functions, so global variables can be used directly as functions  
 For example  
 ```
 !$fun1 = function() return "ABC" end! -- 函数的声明
