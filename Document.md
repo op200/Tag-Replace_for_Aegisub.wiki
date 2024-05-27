@@ -59,9 +59,16 @@ The content following `return` in the expression will be expanded into the text,
 `$temp_line` The key of the currently read template line  
 `$bere_line` The key of the currently read beretag line  
 These variables are for the convenience of users to use relative data, for example, you can read the text content of the current template using `sub[$temp_line].text`  
+  
 `$keyfile=""` Used to store the path of the keyframe file  
+`$keytext=""` 用于存储关键帧文件的内容，当$keytext~=""时，$keyfile会无效，将读取$keytext中的内容作为keyframe模式的输入  
+> 本质上是将$keytext写入一个缓存文件，$keyfile的值会被修改为该文件的路径名  
+> 使用$keytext时，直接粘贴整个关键帧文件即可，\N会被替换为换行符
+
 `$forcefps=nil` The fps value when forcibly inserting keyframes, otherwise use the fps value in the keyframe file  
+  
 `$subcache={}` Used to store subtitle cache lines, which will be released when encountering recache mode  
+  
 `$deepCopy(input_table)` Enter a table and return a deep copy of the table
 ### Reserved keywords
 `$` `start` `mid` `end` `kdur`  
