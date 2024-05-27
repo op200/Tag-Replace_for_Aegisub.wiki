@@ -61,9 +61,9 @@ The content following `return` in the expression will be expanded into the text,
 These variables are for the convenience of users to use relative data, for example, you can read the text content of the current template using `sub[$temp_line].text`  
   
 `$keyfile=""` Used to store the path of the keyframe file  
-`$keytext=""` 用于存储关键帧文件的内容，当$keytext~=""时，$keyfile会无效，将读取$keytext中的内容作为keyframe模式的输入  
-> 本质上是将$keytext写入一个缓存文件，$keyfile的值会被修改为该文件的路径名  
-> 使用$keytext时，直接粘贴整个关键帧文件即可，\N会被替换为换行符
+`$keytext=""` Used to store the content of keyframe files，when `$keytext~=""`，`$keyfile` will be invalid，read the content from `$keytext` as input for keyframe mode  
+> Essentially, `$keytext` is written to a cache file, and the value of `$keyfile` is modified to the pathname of the file  
+> When using `$keytext`, simply paste the entire keyframe file and `\N` will be replaced with a line break
 
 `$forcefps=nil` The fps value when forcibly inserting keyframes, otherwise use the fps value in the keyframe file  
   
@@ -84,6 +84,6 @@ For example `!local line=sub[$bere_line] karaskel.preproc_line(sub, $meta, $styl
 Because of [the characteristics of Lua variables](https://www.lua.org/manual/5.1/manual.html#2.3), variables can directly serve as a reference to anonymous functions, so global variables can be used directly as functions  
 For example  
 ```
-!$fun1 = function() return "ABC" end! -- 函数的声明
+!$fun1 = function() return "ABC" end! -- Declaration of functions
 !retur
 ```
