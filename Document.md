@@ -1,6 +1,6 @@
 # Declaration
-![Type replacement declaration demonstration](https://img2.imgtp.com/2024/04/25/xuXgmgqY.png)    
-![File reference type and preprocessing command type declaration demonstration](https://img2.imgtp.com/2024/04/26/9oraK0qI.png)  
+![Type replacement declaration demonstration diagram](https://img2.imgtp.com/2024/04/25/xuXgmgqY.png)    
+![File reference type and preprocessing command type declaration demonstration diagram](https://img2.imgtp.com/2024/04/26/9oraK0qI.png)  
 ### Template replacement execution declaration line
 The special effect of this line starts with `template`, followed by n(n>=1) class values after `@`, and m(m>=0) mode values after `#`   
 Values are separated by `;`  
@@ -27,13 +27,13 @@ The execution priority of this type of line is the same as the template replacem
 
 # Interaction Logic
 ### Text replacement
-![Text replacement execution after](https://img2.imgtp.com/2024/04/25/PfCXuP5z.png)  
+![Text replacement execution after demonstration diagram](https://img2.imgtp.com/2024/04/25/PfCXuP5z.png)  
 The template line will only be read and executed by the script when it is in the commented state. When executing, it traverses all beretag lines and performs replacement operations on beretag lines containing any identical class  
 All character values of mode can be seen on the Wiki homepage  
 After the beretag line is executed, it will be commented, and it will be restored after initialization  
 The text of the template starts with `{...}{...}`, it will find the content in beretag that matches the content in the first `{}` (supports [Lua regular expressions](https://www.lua.org/manual/5.1/manual.html#5.4.1)), replace the found part with the content in the second `{}`, and finally append the text after the second `{}` after `}`  
 ### Keyframe replacement
-![Keyframe replacement execution before](https://img2.imgtp.com/2024/04/30/qxoJFWI8.png)  
+![Keyframe replacement execution before demonstration diagram](https://img2.imgtp.com/2024/04/30/qxoJFWI8.png)  
 As shown in the figure, the newly added keyframe line will start from the start time of the template content declaration line, one frame per line  
 The template content declaration line must have a `\pos()` tag to indicate the starting position  
 The template content declaration line can have `\fscx` `\fscy` `\frz` tags to indicate the starting value, if not, the default starting value is `\fscx100\fscy100\frz0`  
