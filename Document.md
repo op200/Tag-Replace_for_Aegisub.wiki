@@ -58,6 +58,7 @@ The content following `return` in the expression will be expanded into the text,
 `$begin=find_event(sub)` The first line of the [Events] type line  
 `$temp_line` The key of the currently read template line  
 `$bere_line` The key of the currently read beretag line  
+`$bere_text` The text currently being replaced  
 These variables are for the convenience of users to use relative data, for example, you can read the text content of the current template using `sub[$temp_line].text`  
   
 `$keyfile=""` Used to store the path of the keyframe file  
