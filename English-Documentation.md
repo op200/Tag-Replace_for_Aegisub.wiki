@@ -1,3 +1,12 @@
+# Script Loading
+### Installed Version
+Place the Lua files in `C:\Program Files\Aegisub\automation\autoload`.
+
+### Portable Version
+Place the Lua files in `.\automation\autoload`.
+
+***
+
 # Declaration
 ![Replacement Type Declaration Illustration](https://github.com/user-attachments/assets/5eea9ea2-2e86-4401-a9a6-7e7a9995f0d8)    
 ![File Inclusion Types and Preprocessor Command Types Usage Illustration](https://github.com/user-attachments/assets/50ec8754-e872-41cb-8e3e-158e0fd35301)  
