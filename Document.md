@@ -37,7 +37,7 @@ The text of the template starts with `{...}{...}`, it will find the content in b
 As shown in the figure, the newly added keyframe line will start from the start time of the template content declaration line, one frame per line  
 The template content declaration line must have a `\pos()` tag to indicate the starting position  
 The template content declaration line can have `\fscx` `\fscy` `\frz` tags to indicate the starting value, if not, the default starting value is `\fscx100\fscy100\frz0`  
-If `$forcefps ~= nil`, use the value of `$forcefps` as a reference for the time to insert each frame, otherwise use the fps value in the keyframe file  
+If `$forcefps ~= false`, use the value of `$forcefps` as a reference for the time to insert each frame, otherwise use the fps value in the keyframe file  
 ### Subtitle cache
 Users can insert any number of lines into `$subcache` in the expression  
 When encountering a line with recache mode, the cache line will be released, if it is not append mode, it will be inserted after this temp line  
@@ -66,7 +66,7 @@ These variables are for the convenience of users to use relative data, for examp
 > Essentially, `$keytext` is written to a cache file, and the value of `$keyfile` is modified to the pathname of the file  
 > When using `$keytext`, simply paste the entire keyframe file and `\N` will be replaced with a line break
 
-`$forcefps=nil` The fps value when forcibly inserting keyframes, otherwise use the fps value in the keyframe file  
+`$forcefps=false` The fps value when forcibly inserting keyframes, otherwise use the fps value in the keyframe file  
   
 `$subcache={}` Used to store subtitle cache lines, which will be released when encountering recache mode  
   
