@@ -80,6 +80,26 @@ These variables are for the convenience of users to use relative data, for examp
 `$subcache={}` Used to store subtitle cache lines, which will be released when encountering recache mode  
   
 `$deepCopy(input_table)` Enter a table and return a deep copy of the table
+
+`$colorGradient(line_info, rgba, step_set, tags, control_points)` - Writes the gradient-processed lines into `$subcache`.
+
+> line_info: `table` or `int`  
+> When `table`, it is `{x1, y1, x2, y2, line_num}`, where the first four items are the coordinates of the rectangle where the subtitles are located, and `line_num` is optional, specifying the line number to apply the gradient.  
+> When `int`, it specifies only the line number.
+
+> rgba: `string` or `table`  
+> When `string`, it is in a format allowed by `util.extract_color`.  
+> When `table`, it is the same as the return value of `util.extract_color`.
+
+> step_set: `table`, `{x_step, y_step, expand}`  
+> Sets the step values and rectangle edge expansion values. Default is `{width+1, height+1, 0}`.
+
+> tags: `table`, `{color_tag, alpha_tag}`  
+> Sets the color tag and transparency tag. Default is `{"c", "1a"}`.
+
+> control_points: `table`, Bézier curve interpolation control points  
+> Default is `{rgba1, rgba2, rgba3, rgba4, rgba1, rgba4}`.
+
 ### Reserved keywords
 `$` `start` `mid` `end` `kdur`  
 If what follows `$` is not other reserved keywords, it will be expanded to `user_var.`  
