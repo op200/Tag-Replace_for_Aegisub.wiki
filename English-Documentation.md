@@ -85,7 +85,7 @@ These variables are for the convenience of users to use relative data, for examp
 > Parameters with default values can be filled with `nil` or omitted if the syntax is correct
 
 > line_info: `table` or `int`  
-> When `table`, it is `{x1:float, y1:float, x2:float, y2:float, line_num:int}`, where the first four items are the coordinates of the diagonal of the subtitle rectangle, specifying the line number to apply the gradient  
+> When `table`, it is `{x1:float, y1:float, x2:float, y2:float, line_num:int}`, where the first four items are the coordinates of the diagonal of the subtitle rectangle, specifying the line number to apply the gradient, the default value of `line_num` is `$bere_line`  
 > When `int`, it specifies only the line number
 
 > rgba: `string` or `table`  
