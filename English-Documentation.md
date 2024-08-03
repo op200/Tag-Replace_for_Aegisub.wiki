@@ -81,24 +81,30 @@ These variables are for the convenience of users to use relative data, for examp
   
 `$deepCopy(input_table)` Enter a table and return a deep copy of the table
 
-`$colorGradient(line_info, rgba, step_set, tags, control_points)` - Writes the gradient-processed lines into `$subcache`.
+`$colorGradient(line_info, rgba, step_set, tags, control_points, pos)` input parameters, writes the gradient-applied lines to `$subcache`  
+> Parameters with default values can be filled with `nil` or omitted if the syntax is correct
 
 > line_info: `table` or `int`  
-> When `table`, it is `{x1, y1, x2, y2, line_num}`, where the first four items are the coordinates of the rectangle where the subtitles are located, and `line_num` is optional, specifying the line number to apply the gradient.  
-> When `int`, it specifies only the line number.
+> When `table`, it is `{x1:float, y1:float, x2:float, y2:float, line_num:int}`, where the first four items are the coordinates of the diagonal of the subtitle rectangle, specifying the line number to apply the gradient  
+> When `int`, it specifies only the line number
 
 > rgba: `string` or `table`  
-> When `string`, it is in a format allowed by `util.extract_color`.  
-> When `table`, it is the same as the return value of `util.extract_color`.
+> When `string`, the value is in the format allowed by `util.extract_color`  
+> When `table`, the value is the same as the return value of `util.extract_color`  
+> See [util - Aegisub Manual](https://aegi.vmoe.info/docs/3.2/Automation/Lua/Modules/util/)
 
-> step_set: `table`, `{x_step, y_step, expand}`  
-> Sets the step values and rectangle edge expansion values. Default is `{width+1, height+1, 0}`.
+> step_set: `table`, `{x_step:float, y_step:float, expand:float}`  
+> Sets the stepping values and rectangle edge expansion value, default is `{width+1, height+1, 0}`
 
-> tags: `table`, `{color_tag, alpha_tag}`  
-> Sets the color tag and transparency tag. Default is `{"c", "1a"}`.
+> tags: `table`, `{color_tag:str, alpha_tag:str}`  
+> Sets color tag and alpha tag, default is `{"c", "1a"}`
 
-> control_points: `table`, Bézier curve interpolation control points  
-> Default is `{rgba1, rgba2, rgba3, rgba4, rgba1, rgba4}`.
+> control_points: `table`, with 4 elements for bilinear interpolation at the corners, or with 6 or more elements for bezier curve interpolation control points  
+> Default is `{rgba1:[str,table], rgba2:[str,table], rgba3:[str,table], rgba4:[str,table]}`
+
+> pos: `table`, `{x, y}`  
+> Controls the coordinates of the new line position, default is `{line.x, line.y}`, note that the default value is not the value in the `\pos` tag, but the original position of the subtitle line
+
 
 ### Reserved keywords
 `$` `start` `mid` `end` `kdur`  
