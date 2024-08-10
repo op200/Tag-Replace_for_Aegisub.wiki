@@ -93,8 +93,9 @@ These variables are for the convenience of users to use relative data, for examp
 > When `table`, the value is the same as the return value of `util.extract_color`  
 > See [util - Aegisub Manual](https://aegi.vmoe.info/docs/3.2/Automation/Lua/Modules/util/)
 
-> step_set: `table`, `{x_step:float, y_step:float, expand:float}`  
-> Sets the stepping values and rectangle edge expansion value, default is `{width+1, height+1, 0}`
+> step_set: `table`, `{x_step:float, y_step:float, expand:float|table}`  
+> Set the step values and rectangle edge expansion values. The default values are `{width+1, height+1, 0}`  
+> When `expand` is a `table`, its expansion applies to `{x1, y1, x2, y2}`
 
 > tags: `table`, `{color_tag:str, alpha_tag:str}`  
 > Sets color tag and alpha tag, default is `{"c", "1a"}`
