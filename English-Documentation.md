@@ -62,7 +62,7 @@ The part enclosed by `!!` in the executed line will be expanded as an expression
 **Do not declare global variables in the expression**, for example `!var=123!` `!_G.var=123!`  
 The content following `return` in the expression will be expanded into the text, for example `!local a=123 return a*3!` is equivalent to expanding `369`
 ### Built-in variables
-`sub` A reference to Aegisub's subtitles interface  
+`sub` or `$sub` A reference to Aegisub's subtitles interface  
 `$kdur={0,0}` The value following the \k tag  
 `$begin=find_event(sub)` The first line of the [Events] type line  
 `$temp_line` The key of the currently read template line  
