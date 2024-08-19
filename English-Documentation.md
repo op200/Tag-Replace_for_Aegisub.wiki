@@ -45,8 +45,8 @@ The text of the template starts with `{...}{...}`, it will find the content in b
 ![Keyframe Replacement Illustration](https://github.com/user-attachments/assets/bd7469bb-a2a0-4b8e-bb36-52e5ce18fcd3)  
 As shown in the figure, the newly added keyframe line will start from the start time of the template content declaration line, one frame per line  
 The template content declaration line must have a `\pos()` tag to indicate the starting position  
-The template content declaration line can have `\fscx` `\fscy` `\frz` tags to indicate the starting value, if not, the default starting value is `\fscx100\fscy100\frz0`  
-If `$forcefps ~= false or $forcefps ~= nil`, use the value of `$forcefps` as a reference for the time to insert each frame, otherwise use the fps value in the keyframe file  
+The template content declaration line can have `\fscx` `\fscy` `\frz` `\org` tags to indicate the starting value, if not, the default starting value is `\fscx100\fscy100\frz0\org(pos_x,pos_y)`  
+If `$forcefps ~= false or $forcefps ~= nil`, use the value of `$forcefps` as a reference for the time to insert each frame, otherwise use the fps value in the keyframe text  
 ### Subtitle cache
 Users can insert any number of lines into `$subcache` in the expression  
 When encountering a line with recache mode, the cache line will be released, if it is not append mode, it will be inserted after this temp line  
