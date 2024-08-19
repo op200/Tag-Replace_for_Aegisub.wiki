@@ -70,10 +70,19 @@ The content following `return` in the expression will be expanded into the text,
 `$bere_text` The text currently being replaced  
 These variables are for the convenience of users to use relative data, for example, you can read the text content of the current template using `sub[$temp_line].text`  
   
-`$keyfile=""` Used to store the path of the keyframe file  
-`$keytext=""` Used to store the content of keyframe files，when `$keytext~=""`，`$keyfile` will be invalid，read the content from `$keytext` as input for keyframe mode  
-> Essentially, `$keytext` is written to a cache file, and the value of `$keyfile` is modified to the pathname of the file  
-> When using `$keytext`, simply paste the entire keyframe file and `\N` will be replaced with a line break
+~~`$keyfile=""` is used to store the path of the keyframe file~~  
+> [!CAUTION]
+> `$keyfile` was removed in `v1.7`
+
+`$keytext=""` is used to store the content of the keyframe file. When `$keytext~=""`, `$keyfile` becomes invalid and the content in `$keytext` is read as the input for keyframe mode  
+> Supports format `Adobe After Effects 6.0 Keyframe Data`, exported by mocha as `After Effects Transform Data [Position, Scale, Rotation] (*.txt)`  
+> ~~Essentially, this writes `$keytext` to a cache file, and `$keyfile`'s value will be changed to the path of that file~~  
+> Starting from `v1.7`, cache files are no longer used; instead, the string variable is processed directly  
+> When using `$keytext`, you can paste the entire keyframe file directly, and `\N` will be replaced with newline characters
+
+`$keyclip=""` is used to store the content of the keyframe file, applied to mask tracking  
+> Supports format `shake_shape_data 4.0`, exported by mocha as `Shake Rotoshape (*.ssf)`
+
 
 `$forcefps=false` The fps value when forcibly inserting keyframes, otherwise use the fps value in the keyframe file  
   
