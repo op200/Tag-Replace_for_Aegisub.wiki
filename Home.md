@@ -58,4 +58,7 @@ mode(string):
     recache:
         Insert cache lines ($subcache) into subtitles
         将缓存行($subcache)插入到字幕
+    uninsert:
+        New bere lines will not be inserted
+        将不会插入新的bere行
 ```
