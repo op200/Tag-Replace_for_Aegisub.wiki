@@ -90,6 +90,8 @@ These variables are for the convenience of users to use relative data, for examp
   
 `$deepCopy(input_table)` Enter a table and return a deep copy of the table
 
+`$debug(text)` Display input content in Aegisub dialog box
+
 `$colorGradient(line_info, rgba, step_set, tags, control_points, pos)` input parameters, writes the gradient-applied lines to `$subcache`  
 > Parameters with default values can be filled with `nil` or omitted if the syntax is correct
 
