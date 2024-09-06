@@ -84,9 +84,13 @@ These variables are for the convenience of users to use relative data, for examp
 > Supports format `shake_shape_data 4.0`, exported by mocha as `Shake Rotoshape (*.ssf)`
 
 
-`$forcefps=false` The fps value when forcibly inserting keyframes, otherwise use the fps value in the keyframe file  
+`$forcefps=false` The fps value when forcibly inserting keyframes, otherwise use the fps value in the keyframe file
   
-`$subcache={}` Used to store subtitle cache lines, which will be released when encountering recache mode  
+`$subcache={}` Used to store subtitle cache lines, which will be released when encountering recache mode
+
+`$cuttime_acceleration=1` controls the acceleration of `cuttime`
+
+`$postProc(line)` operates on `line` through user rewriting for post-processing after replacement
   
 `$deepCopy(input_table)` Enter a table and return a deep copy of the table
 
@@ -116,6 +120,8 @@ These variables are for the convenience of users to use relative data, for examp
 
 > pos: `table`, `{x, y}`  
 > Controls the coordinates of the new line position, default is `{line.x, line.y}`, note that the default value is not the value in the `\pos` tag, but the original position of the subtitle line
+
+`$cuttimeInterpolate(current_time, total_time, start_value, end_value)` Interpolation function for `cuttime`, customizable by overriding to define the interpolation method
 
 
 ### Reserved keywords
