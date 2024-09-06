@@ -61,4 +61,8 @@ mode(string):
     uninsert:
         New bere lines will not be inserted
         将不会插入新的bere行
+    cuttime:
+        {<start_tag>}{<end_tag>}
+        The bere line gradients from start_tag to end_tag ​​in the time domain
+        bere行在时域上从start_tag渐变到end_tag
 ```
