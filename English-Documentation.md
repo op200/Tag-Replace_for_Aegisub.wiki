@@ -103,7 +103,7 @@ These variables are for the convenience of users to use relative data, for examp
 > When `table`, it is `{x1:float, y1:float, x2:float, y2:float, line_num:int}`, where the first four items are the coordinates of the diagonal of the subtitle rectangle, specifying the line number to apply the gradient, the default value of `line_num` is `$bere_line`  
 > When `int`, it specifies only the line number
 
-> rgba: `table` `#rgba == 4`
+> rgba: `table` `#rgba == 4`  
 > rgba[i]: `string` or `table`  
 > When `string`, the value is in the format allowed by `util.extract_color`  
 > When `table`, the value is the same as the return value of `util.extract_color`  
