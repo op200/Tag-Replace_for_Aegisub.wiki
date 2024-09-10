@@ -65,4 +65,8 @@ mode(string):
         {<start_tag>}{<end_tag>}
         The bere line gradients from start_tag to end_tag ​​in the time domain
         bere行在时域上从start_tag渐变到end_tag
+    classmix:
+        {<class>[;<class>...]}{<class>[;<class>...]}
+        Mix two type lines about different classes
+        合并两种类的行
 ```
