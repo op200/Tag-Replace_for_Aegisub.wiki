@@ -127,6 +127,13 @@ These variables are for the convenience of users to use relative data, for examp
 `$classmixProcess(first, second)` Control the mixing process in `classmix` mode
 > See the source code for detailed usage
 
+`$pyCode(cmd, popen:bool)` Call Python code through the command line  
+> cmd: `str`  
+> The content of the py code to be passed, example: `cmd="import matplotlib.pyplot as plt;x=[1,2,3];plt.plot(x,x);plt.show()"` to generate a line chart
+
+> popen: `bool`  
+> By default, the standard output is output to the cmd, and the return value is a bool value indicating whether the execution was successful. If it is `true`, the output is returned.
+
 ### Reserved keywords
 `$` `start` `mid` `end` `kdur`  
 If what follows `$` is not other reserved keywords, it will be expanded to `user_var.`  
