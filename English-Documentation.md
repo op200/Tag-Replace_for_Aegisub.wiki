@@ -88,7 +88,9 @@ These variables are for the convenience of users to use relative data, for examp
   
 `$subcache={}` Used to store subtitle cache lines, which will be released when encountering recache mode
 
-`$cuttime_acceleration=1` controls the acceleration of `cuttime`
+`$cuttime: table` Stores variables that control `cuttime`
+* `accel` Control acceleration
+* `interpolate(current_time, total_time, start_value, end_value, tag)` Interpolation function, rewrite to customize the interpolation method
 
 `$postProc(line)` operates on `line` through user rewriting for post-processing after replacement
   
@@ -121,8 +123,6 @@ These variables are for the convenience of users to use relative data, for examp
 
 > pos: `table`, `{x, y}`  
 > Controls the coordinates of the new line position, default is `{line.x, line.y}`, note that the default value is not the value in the `\pos` tag, but the original position of the subtitle line
-
-`$cuttimeInterpolate(current_time, total_time, start_value, end_value)` Interpolation function for `cuttime`, customizable by overriding to define the interpolation method
 
 `$classmixProcess(first, second)` Control the mixing process in `classmix` mode
 > See the source code for detailed usage
