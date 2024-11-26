@@ -91,12 +91,15 @@ These variables are for the convenience of users to use relative data, for examp
 `$cuttime: table` Stores variables that control `cuttime`
 * `accel` Control acceleration
 * `interpolate(current_time, total_time, start_value, end_value, tag)` Interpolation function, rewrite to customize the interpolation method
-
-`$postProc(line)` operates on `line` through user rewriting for post-processing after replacement
   
 `$deepCopy(input_table)` Enter a table and return a deep copy of the table
 
 `$debug(text, to_exit:bool)` Display input content in Aegisub dialog box
+
+`$postProc(line)` operates on `line` through user rewriting for post-processing after replacement
+
+`$classmixProc(first, second)` Control the mixing process in `classmix` mode
+> See the source code for detailed usage
 
 `$colorGradient(line_info, rgba, step_set, tags, control_points, pos)` input parameters, writes the gradient-applied lines to `$subcache`  
 > Parameters with default values can be filled with `nil` or omitted if the syntax is correct
@@ -124,10 +127,12 @@ These variables are for the convenience of users to use relative data, for examp
 > pos: `table`, `{x, y}`  
 > Controls the coordinates of the new line position, default is `{line.x, line.y}`, note that the default value is not the value in the `\pos` tag, but the original position of the subtitle line
 
-`$classmixProcess(first, second)` Control the mixing process in `classmix` mode
-> See the source code for detailed usage
+`$getTagCut(text: str)` Enter a string and return a table cut into the order of occurrence of the tags `{{text: str, is_tag: bool, num: int}, ...}`  
+> e.g. `$getTagCut("1{22}333{}{}")` -> `{{"1", false, 1}, {"{22}", true, 1}, {"333", false, 2}, {"{}", true, 2}, {"{}", true, 3}}`
 
-`$pyCode(cmd, popen:bool)` Call Python code through the command line  
+`$cmdCode(cmd: str, popen: bool)` Call command line  
+
+`$pyCode(cmd: str, popen: bool)` Call Python code through the command line  
 > cmd: `str`  
 > The content of the py code to be passed, example: `cmd="import matplotlib.pyplot as plt;x=[1,2,3];plt.plot(x,x);plt.show()"` to generate a line chart
 
