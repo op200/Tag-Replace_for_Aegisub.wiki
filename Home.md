@@ -37,6 +37,8 @@
 mode(string):
     <Empty string>:
         default mode
+    onlyfind:
+        no replace
     cuttag:
         Add the content after each replacement to a new line, using the replaced {} position as the cut point
         将每次替换后的内容添加到新行，以被替换的{}位置作为cut point
