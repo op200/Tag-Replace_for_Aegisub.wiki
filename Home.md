@@ -45,7 +45,7 @@ mode(string):
     strictstyle:
         Strictly match style names (Style), only perform replacements on rows with the same style name
         严格匹配样式名(Style)，仅对同样式名的行执行替换
-    strictname:
+    strictactor:
         Strictly match speakers (Name), only perform substitutions on rows of the same speaker
         严格匹配说话人(Name)，仅对同说话人的行执行替换
     findtext:
