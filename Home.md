@@ -55,8 +55,8 @@ mode(string):
         The new line will be appended to the end, not after the bere line
         新的行将被append到末尾，而不是bere行的后面
     keyframe:
-        Keyframe replacement will be performed first, with the keyframe file from $keyfile
-        将先执行关键帧替换，对应关键帧文件为$keyfile
+        Keyframe replacement will be performed first, with the keyframe text from $keytext
+        将先执行关键帧替换，对应关键帧文本为$keytext
     recache:
         Insert cache lines ($subcache) into subtitles
         将缓存行($subcache)插入到字幕
