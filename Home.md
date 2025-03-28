@@ -1,5 +1,11 @@
-[English Documentation](https://github.com/op200/Tag-Replace_for_Aegisub/wiki/English-Documentation)  
-[中文使用文档](https://github.com/op200/Tag-Replace_for_Aegisub/wiki/%E4%B8%AD%E6%96%87%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)  
+> [!CAUTION]
+> There are [new doc](https://github.com/op200/Tag-Replace_for_Aegisub/tree/main/doc), the old document here has been abandoned  
+> 新的文档在[doc文件夹](https://github.com/op200/Tag-Replace_for_Aegisub/tree/main/doc)，这里的旧文档已弃用
+
+
+
+~~[English Documentation](https://github.com/op200/Tag-Replace_for_Aegisub/wiki/English-Documentation)~~  
+~~[中文使用文档](https://github.com/op200/Tag-Replace_for_Aegisub/wiki/%E4%B8%AD%E6%96%87%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)~~  
 ```
 模板替换执行声明行:
     Effect:
